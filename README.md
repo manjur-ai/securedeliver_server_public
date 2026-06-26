@@ -48,6 +48,67 @@ Machine-locked activation, multi-channel OTP authentication, Razorpay payments, 
 | **Lifecycle Notifications** | Rich HTML emails at every stage: OTP, activation, revocation, extension |
 | **Security Hardened** | Timing-safe comparisons, rate limiting, CORS, PBKDF2 key storage, audit logging |
 
+## How It Works — End-to-End Flow
+
+```
+CUSTOMER FINDS YOUR PRODUCT
+          │
+          ▼
+  1. Runs launcher.exe → opens store page (SPA)
+          │
+          ▼
+  2. Verifies identity via Email/SMS OTP
+          │
+          ▼
+  3. Selects a plan → redirected to Razorpay checkout
+          │
+          ▼
+  4. Pays → license server verifies payment signature
+          │
+          ▼
+  5. License key emailed instantly to the buyer
+          │
+          ▼
+  6. Buyer enters license key in the launcher
+          │
+          ▼
+  7. Launcher collects machine fingerprint (CPU, disk, MAC, etc.)
+          │
+          ▼
+  8. POST /activate → server derives buyer_key using:
+         master_key + machine_id + license_key + binary_hash
+          │
+          ▼
+  9. Server encrypts product payload with buyer_key
+     → returns encrypted payload + license metadata
+          │
+          ▼
+ 10. Launcher decrypts and installs the software
+     → creates desktop shortcut
+          │
+          ▼
+ ┌───────────────────────────────────────────────────┐
+ │  ON EVERY STARTUP:                                │
+ │  POST /verify (served from in-memory cache)       │
+ │  - Checks revocation status                       │
+ │  - Checks expiry                                  │
+ │  - Re-verifies machine fingerprint                │
+ │  - Returns valid/invalid in <10ms                 │
+ └───────────────────────────────────────────────────┘
+          │
+          ▼
+  REVOCATION (admin or refund):
+  POST /revoke → cache invalidated → next /verify
+  returns invalid → app refuses to start
+```
+
+**Key security properties:**
+
+- **Payload is machine-locked** — downloading the encrypted payload to another machine produces a different buyer_key → decryption fails
+- **Binary tampering protection** — if the launcher .exe is patched, its SHA-256 hash changes, which changes the buyer_key → license.meta won't decrypt
+- **Offline grace period** — signed server token allows continued use for N days without internet
+- **Real-time revocation** — admin revokes → cache invalidated → next app startup fails
+
 ## Technology Stack
 
 **Framework:** FastAPI · **ORM:** SQLAlchemy 2.0 · **Database:** SQLite / PostgreSQL  

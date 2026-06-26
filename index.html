@@ -301,6 +301,85 @@
   </div>
 </section>
 
+<!-- How It Works -->
+<section>
+  <div class="container">
+    <h2>How It Works — End-to-End Flow</h2>
+    <p style="text-align:center;color:#a1a1aa;max-width:800px;margin:0 auto 40px;">
+      From a customer discovering your software to daily license verification — here's how the system works end-to-end.
+    </p>
+    <div class="arch-diagram" style="line-height:2.2;">
+      <div class="yl">CUSTOMER FINDS YOUR PRODUCT</div>
+      <div style="text-align:center;color:#52525b">│</div>
+      <div style="text-align:center;color:#52525b">▼</div>
+      <div class="hl">1. Runs launcher.exe → opens store page (SPA)</div>
+      <div style="text-align:center;color:#52525b">│</div>
+      <div style="text-align:center;color:#52525b">▼</div>
+      <div class="hl">2. Verifies identity via Email/SMS OTP</div>
+      <div style="text-align:center;color:#52525b">│</div>
+      <div style="text-align:center;color:#52525b">▼</div>
+      <div class="hl">3. Selects a plan → redirected to Razorpay checkout</div>
+      <div style="text-align:center;color:#52525b">│</div>
+      <div style="text-align:center;color:#52525b">▼</div>
+      <div class="hl">4. Pays → server verifies payment signature</div>
+      <div style="text-align:center;color:#52525b">│</div>
+      <div style="text-align:center;color:#52525b">▼</div>
+      <div class="hl">5. License key emailed instantly to the buyer</div>
+      <div style="text-align:center;color:#52525b">│</div>
+      <div style="text-align:center;color:#52525b">▼</div>
+      <div class="hl">6. Buyer enters license key in the launcher</div>
+      <div style="text-align:center;color:#52525b">│</div>
+      <div style="text-align:center;color:#52525b">▼</div>
+      <div class="hl">7. Launcher collects machine fingerprint</div>
+      <div style="text-align:center;color:#52525b">│</div>
+      <div style="text-align:center;color:#52525b">▼</div>
+      <div class="hl">8. POST /activate → server derives buyer_key</div>
+      <div style="padding-left:24px;color:#a1a1aa">master_key + machine_id + license_key + binary_hash</div>
+      <div style="text-align:center;color:#52525b">│</div>
+      <div style="text-align:center;color:#52525b">▼</div>
+      <div class="hl">9. Server encrypts payload with buyer_key → returns to launcher</div>
+      <div style="text-align:center;color:#52525b">│</div>
+      <div style="text-align:center;color:#52525b">▼</div>
+      <div class="hl">10. Launcher decrypts and installs → desktop shortcut created</div>
+      <div style="text-align:center;color:#52525b">│</div>
+      <div style="text-align:center;color:#52525b">│</div>
+      <div class="gr">┌─────────────────────────────────────────────┐</div>
+      <div class="gr">│  ON EVERY STARTUP:                           │</div>
+      <div class="gr">│  POST /verify (served from in-memory cache)  │</div>
+      <div class="gr">│  - Checks revocation & expiry                │</div>
+      <div class="gr">│  - Re-verifies machine fingerprint           │</div>
+      <div class="gr">│  - Returns valid/invalid in &lt;10ms            │</div>
+      <div class="gr">└─────────────────────────────────────────────┘</div>
+      <div style="text-align:center;color:#52525b">│</div>
+      <div style="text-align:center;color:#52525b">▼</div>
+      <div class="rd">REVOCATION: POST /revoke → cache invalidated → app refuses to start</div>
+    </div>
+
+    <div style="margin-top:32px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Machine-Locked Payload</h3>
+        <p>Downloading the encrypted payload to another machine produces a different buyer_key → decryption fails. Sharing downloads is useless.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Binary Tamper Protection</h3>
+        <p>If the launcher .exe is patched, its SHA-256 hash changes, which changes the buyer_key → license.meta won't decrypt. Patching breaks the key.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📡</div>
+        <h3>Offline Grace Period</h3>
+        <p>A signed server token allows continued use for N days without internet. The embedded server timestamp defeats clock rollback attacks.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Real-Time Revocation</h3>
+        <p>Admin revokes a license → in-memory cache invalidated → next /verify returns invalid → app refuses to start within seconds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- Architecture -->
 <section>
   <div class="container">
