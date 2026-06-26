@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureDeploy License Server</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: #0a0a0f;
+      color: #e4e4e7;
+      line-height: 1.6;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    .hero {
+      padding: 100px 0 80px;
+      background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 50%, #0f0f23 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(99,102,241,0.08) 0%, transparent 70%);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(99,102,241,0.15);
+      color: #818cf8;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(99,102,241,0.2);
+    }
+    .hero h1 {
+      font-size: 56px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #e4e4e7 0%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .hero p {
+      font-size: 20px;
+      color: #a1a1aa;
+      max-width: 700px;
+      margin: 0 auto 36px;
+      position: relative;
+    }
+    .hero-tags {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+    }
+    .hero-tags span {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #a1a1aa;
+    }
+
+    /* Sections */
+    section { padding: 80px 0; }
+    section:nth-child(even) { background: #0d0d18; }
+    h2 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 48px;
+      text-align: center;
+      color: #f4f4f5;
+    }
+
+    /* Features grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .feature-card {
+      background: #13131f;
+      border: 1px solid #1e1e30;
+      border-radius: 12px;
+      padding: 28px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .feature-card:hover {
+      border-color: #6366f1;
+      transform: translateY(-2px);
+    }
+    .feature-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .feature-card h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #f4f4f5;
+    }
+    .feature-card p {
+      font-size: 14px;
+      color: #a1a1aa;
+    }
+
+    /* Architecture */
+    .arch-diagram {
+      background: #13131f;
+      border: 1px solid #1e1e30;
+      border-radius: 12px;
+      padding: 40px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 14px;
+      line-height: 2;
+      overflow-x: auto;
+    }
+    .arch-diagram .hl { color: #818cf8; }
+    .arch-diagram .gr { color: #4ade80; }
+    .arch-diagram .yl { color: #facc15; }
+    .arch-diagram .rd { color: #f87171; }
+
+    /* API table */
+    .api-section { margin-bottom: 40px; }
+    .api-section h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #f4f4f5;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #1e1e30;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      background: #13131f;
+      color: #818cf8;
+      font-weight: 600;
+      border-bottom: 1px solid #1e1e30;
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #181825;
+      color: #a1a1aa;
+    }
+    td:first-child { font-family: 'SF Mono', monospace; color: #e4e4e7; }
+
+    /* Stats */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      text-align: center;
+    }
+    .stat {
+      background: #13131f;
+      border: 1px solid #1e1e30;
+      border-radius: 12px;
+      padding: 32px 20px;
+    }
+    .stat-num { font-size: 36px; font-weight: 800; color: #818cf8; }
+    .stat-label { font-size: 14px; color: #a1a1aa; margin-top: 6px; }
+
+    /* Tech stack */
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+    .tech-item {
+      background: #13131f;
+      border: 1px solid #1e1e30;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 14px;
+      color: #e4e4e7;
+    }
+    .tech-item strong { color: #818cf8; }
+
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      color: #52525b;
+      font-size: 13px;
+      border-top: 1px solid #1e1e30;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 36px; }
+      .hero p { font-size: 16px; }
+      .features-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="container">
+    <div class="hero-badge">v2.0.0</div>
+    <h1>SecureDeploy<br>License Server</h1>
+    <p>Production-hardened software licensing and secure delivery system with machine-locked activation, multi-channel OTP auth, Razorpay payments, and automated backup.</p>
+    <div class="hero-tags">
+      <span>FastAPI</span>
+      <span>SQLAlchemy</span>
+      <span>SQLite / PostgreSQL</span>
+      <span>AES-256-GCM</span>
+      <span>Razorpay</span>
+      <span>Docker</span>
+    </div>
+  </div>
+</div>
+
+<!-- Overview -->
+<section>
+  <div class="container">
+    <h2>Overview</h2>
+    <p style="text-align:center;color:#a1a1aa;max-width:800px;margin:0 auto 20px;">
+      A comprehensive license management server that enables software vendors to sell, activate, and manage machine-locked licenses. Built for production with security, scalability, and operational resilience as first-class concerns.
+    </p>
+  </div>
+</section>
+
+<!-- Stats -->
+<section>
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num">40+</div><div class="stat-label">API Endpoints</div></div>
+      <div class="stat"><div class="stat-num">8</div><div class="stat-label">Database Models</div></div>
+      <div class="stat"><div class="stat-num">4000+</div><div class="stat-label">Lines of Server Code</div></div>
+      <div class="stat"><div class="stat-num">3</div><div class="stat-label">Deployment Platforms</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section>
+  <div class="container">
+    <h2>Key Features</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔐</div>
+        <h3>Machine-Locked Activation</h3>
+        <p>Each payload is encrypted with a buyer-specific, machine-derived key. Sharing the downloaded file is useless on a different machine.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📧</div>
+        <h3>Email + SMS OTP Auth</h3>
+        <p>Multi-provider email (SMTP, SendGrid, Brevo, Mailgun, SES) and SMS (Twilio, Fast2SMS, MSG91) with configurable login method.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💳</div>
+        <h3>Razorpay Payments</h3>
+        <p>Complete payment flow: plan management, order creation, payment verification, and automatic license issuance with receipt emails.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>In-Memory License Cache</h3>
+        <p>/verify checks are served from an in-memory cache — zero database queries on the hot path. Warmed at startup, invalidated on writes.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📦</div>
+        <h3>Encrypted Payload Delivery</h3>
+        <p>Product payloads are AES-256-GCM encrypted per-machine. The buyer key is derived from master key + machine fingerprint + license key.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💾</div>
+        <h3>Automated Backup & Restore</h3>
+        <p>Local directory + Google Drive. Automatic snapshots every N activations. Startup restore when DB is blank — survives container restarts.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔔</div>
+        <h3>Lifecycle Notifications</h3>
+        <p>Rich HTML email notifications at every stage: OTP delivery, license key issuance, activation confirmation, revocation alerts, extension notices.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Security Hardened</h3>
+        <p>Timing-safe token comparison, rate limiting, CORS restriction, security headers, request ID audit logging, PBKDF2-protected key storage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Architecture -->
+<section>
+  <div class="container">
+    <h2>Architecture</h2>
+    <div class="arch-diagram">
+      <div class="gr">┌─────────────────────────────────────────────────────────────────┐</div>
+      <div class="gr">│                    SECUREDEPLOY LICENSE SERVER                     │</div>
+      <div class="gr">│                      FastAPI + SQLAlchemy                          │</div>
+      <div class="gr">├─────────────────────────────────────────────────────────────────┤</div>
+      <div class="gr">│                                                                     │</div>
+      <div class="gr">│  ┌─────────────────────┐  ┌─────────────────────┐                    │</div>
+      <div class="gr">│  │  Launcher / Client    │  │  Buyer Store (SPA)   │                    │</div>
+      <div class="gr">│  │  /activate /verify   │  │  /store/* endpoints  │                    │</div>
+      <div class="gr">│  └──────────┬──────────┘  └──────────┬──────────┘                    │</div>
+      <div class="gr">│             │                        │                               │</div>
+      <div class="gr">│  ┌──────────▼────────────────────────▼──────────┐                    │</div>
+      <div class="hl">│  │              FastAPI Application Layer           │                    │</div>
+      <div class="gr">│  │  · License CRUD · Product Registration          │                    │</div>
+      <div class="gr">│  │  · Payment Flow  · Backup/Restore              │                    │</div>
+      <div class="gr">│  └───────────────────────┬──────────────────────────┘                    │</div>
+      <div class="gr">│                          │                                             │</div>
+      <div class="gr">│  ┌───────────────────────▼──────────────────────────┐                    │</div>
+      <div class="hl">│  │              In-Memory License Cache              │                    │</div>
+      <div class="hl">│  │         (zero-DB-read /verify hot path)            │                    │</div>
+      <div class="gr">│  └───────────────────────┬──────────────────────────┘                    │</div>
+      <div class="gr">│                          │                                             │</div>
+      <div class="gr">│  ┌───────────────────────▼──────────────────────────┐                    │</div>
+      <div class="hl">│  │              SQLAlchemy ORM Layer                │                    │</div>
+      <div class="gr">│  │  8 models: Customer, License, ProductVersion,    │                    │</div>
+      <div class="gr">│  │  Plan, PurchaseOrder, ActivationLog, etc.        │                    │</div>
+      <div class="gr">│  └───────────────────────┬──────────────────────────┘                    │</div>
+      <div class="gr">│                          │                                             │</div>
+      <div class="gr">│  ┌───────────────────────▼──────────────────────────┐                    │</div>
+      <div class="hl">│  │              SQLite / PostgreSQL                 │                    │</div>
+      <div class="gr">│  └──────────────────────────────────────────────────┘                    │</div>
+      <div class="gr">│                                                                     │</div>
+      <div class="gr">└─────────────────────────────────────────────────────────────────┘</div>
+    </div>
+  </div>
+</section>
+
+<!-- API Endpoints -->
+<section>
+  <div class="container">
+    <h2>API Endpoints</h2>
+
+    <div class="api-section">
+      <h3>Client / Launcher</h3>
+      <table>
+        <thead><tr><th>Endpoint</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>POST /activate</td><td>Machine binding + encrypted payload delivery</td></tr>
+          <tr><td>POST /verify</td><td>License validity check (from cache, zero DB queries)</td></tr>
+          <tr><td>POST /session</td><td>Ephemeral session key for in-memory module loading</td></tr>
+          <tr><td>POST /revoke</td><td>Revoke a license with customer notification</td></tr>
+          <tr><td>GET /health</td><td>Health check with server version</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="api-section">
+      <h3>Store (Buyer-Facing)</h3>
+      <table>
+        <thead><tr><th>Endpoint</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>POST /store/start_session</td><td>Create OTP-authenticated session</td></tr>
+          <tr><td>POST /store/send_otp</td><td>Send OTP via email or SMS</td></tr>
+          <tr><td>POST /store/verify_otp</td><td>Verify OTP + check existing subscription</td></tr>
+          <tr><td>GET /store/plans/{product_id}</td><td>List active pricing plans</td></tr>
+          <tr><td>POST /store/init_order</td><td>Create Razorpay order</td></tr>
+          <tr><td>POST /store/verify_payment</td><td>Confirm payment + issue license</td></tr>
+          <tr><td>POST /store/add_machine</td><td>Link current device to license</td></tr>
+          <tr><td>POST /store/unlink_machine</td><td>Remove a device from license</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="api-section">
+      <h3>Admin</h3>
+      <table>
+        <thead><tr><th>Endpoint</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>GET /admin/ui</td><td>Admin dashboard SPA</td></tr>
+          <tr><td>GET /admin/dashboard</td><td>Aggregate revenue & license stats</td></tr>
+          <tr><td>POST /admin/create_license</td><td>Create license + notify customer</td></tr>
+          <tr><td>GET/PUT/DELETE /admin/licenses/{key}</td><td>License CRUD with history tracking</td></tr>
+          <tr><td>POST /admin/products/register</td><td>Register product version + generate key</td></tr>
+          <tr><td>POST /admin/products/register_with_key</td><td>Register with existing master key</td></tr>
+          <tr><td>POST /admin/products/{id}/{ver}/upload_payload</td><td>Upload encrypted payload</td></tr>
+          <tr><td>GET /admin/backup/download</td><td>Download live DB snapshot</td></tr>
+          <tr><td>POST /admin/backup/restore-upload</td><td>Restore from uploaded .db file</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Tech Stack -->
+<section>
+  <div class="container">
+    <h2>Technology Stack</h2>
+    <div class="tech-list">
+      <div class="tech-item"><strong>Framework:</strong> FastAPI</div>
+      <div class="tech-item"><strong>ORM:</strong> SQLAlchemy 2.0</div>
+      <div class="tech-item"><strong>Database:</strong> SQLite / PostgreSQL</div>
+      <div class="tech-item"><strong>Encryption:</strong> AES-256-GCM, PBKDF2, HKDF</div>
+      <div class="tech-item"><strong>Payments:</strong> Razorpay</div>
+      <div class="tech-item"><strong>Email:</strong> multi-email (SMTP, SendGrid, Brevo, SES, Mailgun)</div>
+      <div class="tech-item"><strong>SMS:</strong> multi-sms (Twilio, Fast2SMS, MSG91)</div>
+      <div class="tech-item"><strong>Backup:</strong> Google Drive API</div>
+      <div class="tech-item"><strong>Tests:</strong> Pytest + Playwright</div>
+      <div class="tech-item"><strong>Deploy:</strong> Docker, Railway, Render, Fly.io</div>
+    </div>
+  </div>
+</section>
+
+<!-- Deployment -->
+<section>
+  <div class="container">
+    <h2>Deployment Options</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <h3>🐳 Docker</h3>
+        <p>Multi-stage Dockerfile with docker-compose for self-hosted VPS deployments.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🚂 Railway</h3>
+        <p>Automatic deploys from GitHub with persistent volumes via railway.toml.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🖼️ Render</h3>
+        <p>Blueprint deployment with built-in persistent disk via render.yaml.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🪰 Fly.io</h3>
+        <p>Global regions, cheap persistent volumes, one-command deploy via flyctl.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>SecureDeploy License Server &mdash; Built with FastAPI</p>
+  </div>
+</footer>
+
+</body>
+</html>
